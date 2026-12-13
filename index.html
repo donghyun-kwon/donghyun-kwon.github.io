@@ -147,6 +147,14 @@
     h1 .ko{display:block; margin-left:0; margin-top:.15rem}
   }
   .v .publication-status{white-space:nowrap}
+  .publication-archive{margin:1.6rem 0 0}
+  .publication-archive summary{width:fit-content;max-width:100%;padding:.58rem .85rem;
+    border:1px solid var(--rule);border-radius:.45rem;color:var(--venue);cursor:pointer;font-weight:600}
+  .publication-archive summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  .publication-archive .when-open{display:none}
+  .publication-archive[open] .when-open{display:inline}
+  .publication-archive[open] .when-closed{display:none}
+  .publication-archive .archive-body{margin-top:1.2rem}
 </style>
 </head>
 <body>
@@ -449,6 +457,49 @@
   </ol>
 <!-- END GENERATED PERSONAL PUBLICATIONS -->
 </section>
+
+<script>
+  (function () {
+    const section = document.getElementById('publications');
+    if (!section) return;
+    const year = Number(new Intl.DateTimeFormat('en-US', {
+      year: 'numeric', timeZone: 'Asia/Seoul'
+    }).format(new Date()));
+    const older = Array.from(section.children)
+      .filter(node => node.matches('.year'))
+      .map(heading => [heading, heading.nextElementSibling, Number(heading.querySelector('b')?.textContent)])
+      .filter(([, list, groupYear]) => list?.matches('ol.pubs') && groupYear < year - 2);
+    if (!older.length) return;
+
+    const archive = document.createElement('details');
+    archive.className = 'publication-archive';
+    archive.id = 'older-publications';
+    const summary = document.createElement('summary');
+    for (const [className, text] of [
+      ['when-closed', 'Show older publications'], ['when-open', 'Hide older publications']
+    ]) {
+      const label = document.createElement('span');
+      label.className = className;
+      label.textContent = text;
+      summary.append(label);
+    }
+    const body = document.createElement('div');
+    body.className = 'archive-body';
+    older[0][0].before(archive);
+    archive.append(summary, body);
+    older.forEach(([heading, list]) => body.append(heading, list));
+
+    function revealLinkedPaper() {
+      const id = location.hash.slice(1);
+      const target = id && document.getElementById(id);
+      if (!target || !archive.contains(target)) return;
+      archive.open = true;
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+    revealLinkedPaper();
+    window.addEventListener('hashchange', revealLinkedPaper);
+  })();
+</script>
 
 <section id="teaching">
   <h2>Teaching</h2>
