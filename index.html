@@ -6,173 +6,141 @@
 <title>Donghyun Kwon — Pusan National University</title>
 <meta name="description" content="Donghyun Kwon is an Associate Professor in the School of Computer Science and Engineering at Pusan National University, where he directs the Computer Security Lab (CSLab).">
 <link rel="canonical" href="https://donghyun-kwon.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EDK%3C/text%3E%3C/svg%3E">
-<script>
-  // Restore an explicit preference before the page is painted.
-  try {
-    const theme = localStorage.getItem('profile-theme');
-    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-  } catch (_) {}
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3EDK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    color-scheme:light;
-    --bg:#ffffff; --fg:#1a1d21; --muted:#5d6672; --faint:#626d79;
-    --rule:#e4e7eb; --accent:#1d4ed8; --chip-bg:#f2f4f7; --card:#fafbfc;
-    --code:#0f766e; --venue:#17429e; --control-rule:#8290a0;
-    --measure:820px;
-    --dark-bg:#101418; --dark-fg:#e6e9ee; --dark-muted:#a2adba; --dark-faint:#8e9aa8;
-    --dark-rule:#242a31; --dark-accent:#7aa2ff; --dark-chip-bg:#1a2027; --dark-card:#151a20;
-    --dark-code:#5eead4; --dark-venue:#9fbaff; --dark-control-rule:#697789;
-  }
-  :root[data-theme="dark"]{
-    color-scheme:dark;
-    --bg:var(--dark-bg); --fg:var(--dark-fg); --muted:var(--dark-muted); --faint:var(--dark-faint);
-    --rule:var(--dark-rule); --accent:var(--dark-accent); --chip-bg:var(--dark-chip-bg); --card:var(--dark-card);
-    --code:var(--dark-code); --venue:var(--dark-venue); --control-rule:var(--dark-control-rule);
-  }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme]){
-      color-scheme:dark;
-      --bg:var(--dark-bg); --fg:var(--dark-fg); --muted:var(--dark-muted); --faint:var(--dark-faint);
-      --rule:var(--dark-rule); --accent:var(--dark-accent); --chip-bg:var(--dark-chip-bg); --card:var(--dark-card);
-      --code:var(--dark-code); --venue:var(--dark-venue); --control-rule:var(--dark-control-rule);
-    }
-  }
+  /* 연구실 홈페이지(cslab-pnu.github.io)와 같은 스타일: 흑백 바탕에 빨강 하나로 강조합니다. */
+  :root{color-scheme:light;
+    --ink:#000;--ink-2:#555;--line:#d0d0d0;--panel:#f2f2f2;--red:#c8102e;--red-dark:#8f0b20;
+    --page:1180px;--bar:88px;--gutter:clamp(20px,4.5vw,72px)}
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--bg); color:var(--fg);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",
-      "Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--measure); margin:0 auto; padding:56px 24px 72px}
-  a{color:var(--accent); text-decoration:none}
-  a:hover{text-decoration:underline}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+  body{margin:0;background:#fff;color:var(--ink);overflow-wrap:break-word;
+    font:400 16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  main a:hover{color:var(--red-dark)}
+  :focus-visible{outline:3px solid #000;outline-offset:3px}
+  p{margin:0 0 12px}
+  .ko{color:var(--ink-2);font-size:20px;font-weight:400;margin-left:12px;white-space:nowrap}
 
-  .theme-control{margin:-1rem 0 1rem; text-align:right}
-  .theme-control label{margin-right:.4rem; color:var(--muted); font-size:.85rem}
-  .theme-control select{font:inherit; font-size:.85rem; min-height:34px; padding:.18rem .35rem;
-    color:var(--fg); background:var(--card); border:1px solid var(--control-rule); border-radius:6px}
-  .theme-control select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  /* 위쪽 검은 띠 */
+  .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    min-height:var(--bar);background:#000;color:#fff;
+    padding:12px max(var(--gutter),calc((100% - var(--page))/2 + var(--gutter)))}
+  .bar a{text-decoration:none}
+  .bar :focus-visible{outline-color:#fff}
+  .brand{flex:none;font-size:26px;font-weight:900;line-height:1.4;letter-spacing:-.01em;white-space:nowrap}
+  .bar nav{display:flex;gap:clamp(14px,2.2vw,32px)}
+  .bar nav a{padding:8px 0;font-size:17px;font-weight:500;line-height:1.5}
+  .bar nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
 
-  /* ---------- header ---------- */
-  header{display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap}
-  .portrait{flex:0 0 168px; width:168px}
-  .portrait img{width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:8px; display:block;
-    border:1px solid var(--rule)}
-  .ident{flex:1 1 380px; min-width:280px}
-  h1{margin:0 0 2px; font-size:2rem; line-height:1.15; letter-spacing:-.02em; font-weight:700}
-  h1 .ko{font-size:1.05rem; font-weight:500; color:var(--muted); letter-spacing:0; margin-left:.45em;
-    white-space:nowrap}
-  .role{margin:.5rem 0 0; color:var(--fg)}
-  .role .sep{color:var(--faint)}
-  .affil{margin:.15rem 0 0; color:var(--muted); font-size:.95rem}
-  dl.meta{margin:.95rem 0 0; display:grid; grid-template-columns:auto 1fr; gap:.2rem .85rem;
-    font-size:.93rem}
-  dl.meta dt{color:var(--faint)}
+  main,footer{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter)}
+
+  /* 소개 */
+  .profile{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 48px;align-items:start;padding-top:56px}
+  .portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+  h1{margin:-9px 0 0;font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1.2}
+  .role{margin:14px 0 0;font-size:18px;font-weight:700}
+  .affil{margin:4px 0 0}
+  dl.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:20px 0 0}
+  dl.meta dt{font-weight:700}
   dl.meta dd{margin:0}
-  .links{margin:1.05rem 0 0; display:flex; flex-wrap:wrap; gap:.4rem}
-  .links a{display:inline-block; padding:.3rem .68rem; font-size:.86rem; border-radius:999px;
-    background:var(--chip-bg); color:var(--fg); border:1px solid var(--rule)}
-  .links a:hover{border-color:var(--accent); color:var(--accent); text-decoration:none}
+  .links{display:flex;flex-wrap:wrap;gap:4px 24px;margin:18px 0 0}
+  .links a{padding:8px 0;font-weight:700}
 
-  /* ---------- sections ---------- */
-  section{margin-top:52px}
-  h2{margin:0 0 1.1rem; font-size:.82rem; text-transform:uppercase; letter-spacing:.13em;
-    color:var(--faint); font-weight:650; padding-bottom:.5rem; border-bottom:1px solid var(--rule)}
-  p{margin:0 0 .9rem}
-  .lede{color:var(--fg)}
-  .kw{margin:.2rem 0 0; color:var(--muted); font-size:.92rem}
-  .note{background:var(--card); border:1px solid var(--rule); border-left:3px solid var(--accent);
-    border-radius:0 6px 6px 0; padding:.85rem 1rem; font-size:.95rem}
-  .note p:last-child{margin-bottom:0}
+  /* 본문 */
+  section{margin-top:56px}
+  h2{margin:0 0 14px;font-size:28px;font-weight:900;line-height:1.3}
+  #research,#teaching{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 48px;padding-top:22px;border-top:2px solid var(--red)}
+  #research>*,#teaching>*{grid-column:2}
+  #research>h2,#teaching>h2{grid-column:1;grid-row:1/span 5}
+  .pubkey,.termkey{color:var(--ink-2);font-size:14px}
+  .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin:10px 0 0;padding:0;list-style:none}
+  .topics h3{margin:0;padding:0;border:0;font-size:17px}
+  .topics p{margin:2px 0 0;font-size:15px}
+  #openings{padding:22px 24px;background:var(--red);color:#fff}
+  #openings h2{margin-bottom:6px;font-size:20px}
+  #openings p{max-width:900px;margin:0}
+  #openings a:hover{color:#fff}
+  #openings :focus-visible{outline-color:#fff}
 
-  /* ---------- publications ---------- */
-  .pubkey,.termkey{margin:-.35rem 0 1.3rem; font-size:.85rem; color:var(--faint)}
-  .year{display:flex; align-items:baseline; gap:.8rem; margin:1.7rem 0 .7rem}
-  .year:first-of-type{margin-top:0}
-  .year b{font-size:1.02rem; font-variant-numeric:tabular-nums; letter-spacing:.01em}
-  .year i{flex:1 1 auto; height:1px; background:var(--rule)}
-  ol.pubs{list-style:none; margin:0; padding:0}
-  ol.pubs li{margin:0 0 1.15rem; overflow-wrap:anywhere}
-  .t{display:block; font-weight:600}
-  .a{display:block; color:var(--muted); font-size:.92rem; margin-top:.1rem}
-  .a b{color:var(--fg); font-weight:650}
-  .v{display:block; font-size:.9rem; margin-top:.05rem; color:var(--muted)}
-  .v .venue{color:var(--venue); font-weight:700}
-
-  /* ---------- artifact badges ---------- */
-  .badges{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.4rem}
-  .b{display:inline-block; font-size:.71rem; font-weight:650; letter-spacing:.07em;
-    text-transform:uppercase; padding:.14rem .48rem; border-radius:4px; line-height:1.55;
-    border:1px solid var(--rule); background:var(--chip-bg); color:var(--muted)}
-  .b:hover{text-decoration:none; border-color:var(--accent); color:var(--accent)}
-  .b.code{color:var(--code)}
-  .b.code:hover{border-color:var(--code); color:var(--code)}
-
-  /* ---------- earlier-publications toggle ---------- */
-  details.more{margin-top:1.9rem}
-  details.more>summary{
-    list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:.5rem;
-    padding:.42rem .9rem; border:1px solid var(--rule); border-radius:999px;
-    background:var(--card); color:var(--fg); font-size:.88rem; user-select:none}
-  details.more>summary::-webkit-details-marker{display:none}
-  details.more>summary:hover{border-color:var(--accent); color:var(--accent)}
-  details.more>summary .chev{display:inline-block; font-size:.7rem; color:var(--faint);
-    transition:transform .15s ease}
-  details.more[open]>summary .chev{transform:rotate(90deg)}
-  details.more>summary .cnt{color:var(--faint)}
-  details.more[open]>summary{margin-bottom:1.5rem}
-
-  /* ---------- service & teaching ---------- */
-  ul.plain{list-style:none; margin:0; padding:0}
-  ul.plain li{margin:0 0 .42rem; padding-left:1.1rem; position:relative; font-size:.95rem}
-  ul.plain li::before{content:"·"; position:absolute; left:.25rem; color:var(--faint)}
-  h3{margin:1.4rem 0 .6rem; font-size:.95rem; font-weight:650}
-  h3:first-child{margin-top:0}
-  .course{display:flex; flex-wrap:wrap; gap:.15rem .55rem; align-items:baseline}
-  .course .terms{color:var(--faint); font-size:.85rem; font-variant-numeric:tabular-nums}
-
-  footer{margin-top:60px; padding-top:1.2rem; border-top:1px solid var(--rule);
-    color:var(--faint); font-size:.86rem; display:flex; justify-content:space-between;
-    flex-wrap:wrap; gap:.5rem}
-
-  @media (max-width:620px){
-    .wrap{padding:36px 18px 56px}
-    header{gap:22px}
-    .portrait{flex-basis:130px; width:130px}
-    h1{font-size:1.6rem}
-    h1 .ko{display:block; margin-left:0; margin-top:.15rem}
-  }
-  .v .publication-status{white-space:nowrap}
-  .publication-archive{margin:1.6rem 0 0}
-  .publication-archive summary{width:fit-content;max-width:100%;padding:.58rem .85rem;
-    border:1px solid var(--rule);border-radius:.45rem;color:var(--venue);cursor:pointer;font-weight:600}
-  .publication-archive summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-  .publication-archive .when-open{display:none}
+  /* 논문 */
+  .year{margin-top:32px;padding-bottom:8px;border-bottom:2px solid var(--red)}
+  .year b{font-size:30px;font-weight:900;line-height:1.3}
+  .pubkey+.year{margin-top:20px}
+  ol.pubs{list-style:none;margin:0;padding:0}
+  ol.pubs li{display:grid;grid-template-columns:136px minmax(0,1fr) 88px;gap:0 20px;padding:18px 0;
+    border-bottom:1px solid var(--line);scroll-margin-top:16px}
+  ol.pubs li:target{background:var(--panel)}
+  ol.pubs li>*{grid-column:2}
+  ol.pubs .abbr{grid-column:1;grid-row:1/span 3;color:var(--red);font-size:15px;line-height:1.7;white-space:nowrap}
+  .t{font-size:17px;font-weight:700;line-height:1.5}
+  .a{margin-top:4px;font-size:15px}
+  .v{margin-top:2px;color:var(--ink-2);font-size:14px}
+  .v .venue{font-weight:500}
+  .publication-status{white-space:nowrap}
+  ol.pubs .badges{grid-column:3;grid-row:1/span 3;display:flex;flex-direction:column;align-items:flex-end;font-size:15px;font-weight:700}
+  .badges a{color:var(--red)}
+  .publication-archive{margin-top:28px}
+  .publication-archive summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #000;cursor:pointer;list-style:none}
+  .publication-archive summary::-webkit-details-marker{display:none}
+  .publication-archive summary:hover{background:var(--panel)}
+  .publication-archive .when-open,.publication-archive[open] .when-closed{display:none}
   .publication-archive[open] .when-open{display:inline}
-  .publication-archive[open] .when-closed{display:none}
-  .publication-archive .archive-body{margin-top:1.2rem}
+
+  /* 강의 */
+  h3{margin:20px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:18px;font-weight:700}
+  .termkey{margin:0}
+  ul.plain{list-style:none;margin:0;padding:0}
+  ul.plain li{padding:5px 0}
+  .course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:0 24px}
+  .course .terms{color:var(--ink-2);font-size:15px;font-variant-numeric:tabular-nums}
+
+  footer{margin-top:64px;padding-bottom:40px;color:var(--ink-2);font-size:14px}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;padding-top:20px;border-top:1px solid var(--line)}
+
+  @media(max-width:900px){
+    html{scroll-padding-top:0}
+    .bar{position:static;flex-wrap:wrap;gap:8px 24px;min-height:0;padding:16px var(--gutter) 10px}
+    .brand{font-size:24px}
+    .profile,#research,#teaching{grid-template-columns:200px minmax(0,1fr);gap:0 32px}
+  }
+  @media(max-width:640px){
+    .topics{grid-template-columns:minmax(0,1fr);gap:18px}
+    .bar nav{flex:1 1 100%;justify-content:space-between;gap:8px}
+    .bar nav a{font-size:clamp(14px,4.1vw,16px)}
+    .profile,#research,#teaching{display:block}
+    .profile{padding-top:32px}
+    .portrait{max-width:240px;margin-bottom:26px}
+    h1 .ko{display:block;margin:4px 0 0}
+    section{margin-top:44px}
+    ol.pubs li{grid-template-columns:minmax(0,1fr)}
+    ol.pubs li>*,ol.pubs .abbr,ol.pubs .badges{grid-column:1;grid-row:auto}
+    ol.pubs .badges{flex-direction:row;gap:14px;margin-bottom:-8px}
+    .badges a{padding:8px 0}
+    .course{display:block}
+    .course .terms{display:block}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media print{.bar{display:none}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<div class="theme-control" id="theme-control" hidden>
-  <label for="theme-choice">Theme</label><select id="theme-choice">
-    <option value="system">System</option>
-    <option value="light">Light</option>
-    <option value="dark">Dark</option>
-  </select>
-</div>
+<body id="top">
+<header class="bar">
+  <a class="brand" href="#top">Donghyun Kwon</a>
+  <nav aria-label="Sections"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="assets/kwon-cv.pdf">CV</a></nav>
+</header>
 
-<header>
+<main>
+<div class="profile">
   <div class="portrait">
     <img src="assets/donghyun-kwon.jpg" alt="Donghyun Kwon">
   </div>
   <div class="ident">
-    <h1>Donghyun Kwon<span class="ko">권동현</span></h1>
+    <h1>Donghyun Kwon<span class="ko" lang="ko">권동현</span></h1>
     <p class="role">Associate Professor <span class="sep">·</span> Director, <a href="https://cslab-pnu.github.io/">Computer Security Lab</a></p>
     <p class="affil">School of Computer Science and Engineering<br>Pusan National University, Busan, South Korea</p>
     <dl class="meta">
@@ -187,28 +155,31 @@
       <a href="https://github.com/cslab-pnu">Lab GitHub</a>
     </p>
   </div>
-</header>
+</div>
 
 <section id="research">
   <h2>Research</h2>
-  <p class="lede">I work on system security. My research builds defenses that make low-level
-  software memory-safe and properly isolated, usually by co-designing compilers and runtimes with
-  the hardware features already present in commodity processors — ARM TrustZone and TrustZone-M,
-  memory tagging, memory domains and protection keys, and custom RISC-V ISA extensions.</p>
-  <p>Recent work targets resource-constrained embedded and IoT devices, WebAssembly runtimes,
-  and robotics middleware, where conventional protections are too expensive to apply directly.</p>
-  <p class="kw">Memory safety · Control-flow integrity · In-process isolation · Trusted execution
-  environments · Embedded and IoT security · WebAssembly · RISC-V · Kernel protection</p>
+  <p>I work on system security. My research protects low-level software, including operating
+  system kernels, from memory errors and untrusted code by co-designing compilers and runtimes with
+  processor hardware, such as ARM TrustZone, memory tagging, protection keys, and custom RISC-V extensions.</p>
+  <ul class="topics">
+    <li><h3><a href="https://cslab-pnu.github.io/research.html#memory-safety">Memory Safety</a></h3>
+      <p>Detecting memory errors and stopping control-flow hijacking at low cost, from sanitizers to resource-constrained Cortex-M devices.</p></li>
+    <li><h3><a href="https://cslab-pnu.github.io/research.html#in-process-isolation">In-Process Isolation</a></h3>
+      <p>Separating untrusted and unsafe code within a single process, in WebAssembly runtimes and in Rust programs that run alongside unsafe languages.</p></li>
+    <li><h3><a href="https://cslab-pnu.github.io/research.html#physical-ai-security">Physical AI Security</a></h3>
+      <p>Protecting AI that runs directly on robots and devices, from CPU–NPU inference on microcontrollers to ROS 2 communication.</p></li>
+    <li><h3><a href="https://cslab-pnu.github.io/research.html#secure-processor-architecture">Secure Processor Architecture</a></h3>
+      <p>Extending the RISC-V instruction set with new security features and validating them on FPGAs.</p></li>
+  </ul>
 </section>
 
 <section id="openings">
   <h2>Openings</h2>
-  <div class="note">
-    <p>I am looking for motivated graduate and undergraduate students who want to work on system
+      <p>I am looking for motivated graduate and undergraduate students who want to work on system
     security. If you enjoy operating systems, compilers, or computer architecture and want to break
     and then fix real systems, please get in touch by email. Details are on the
     <a href="https://cslab-pnu.github.io/">lab page</a>.</p>
-  </div>
 </section>
 
 <section id="publications">
@@ -216,241 +187,286 @@
   <p class="pubkey">* corresponding author &nbsp;·&nbsp; ** joint first authors</p>
 
 <!-- BEGIN GENERATED PERSONAL PUBLICATIONS -->
-  <div class="year"><b>2027</b><i></i></div>
+  <div class="year"><b>2027</b></div>
   <ol class="pubs">
-    <li id="pub-001" data-pub-id="pub-001"><span class="t">TEMPO: Compiler-Synthesized Spatial–Temporal Protection for CPU–NPU Inference on MCUs</span>
+    <li id="pub-001" data-pub-id="pub-001"><strong class="abbr">DATE '27</strong>
+      <span class="t">TEMPO: Compiler-Synthesized Spatial–Temporal Protection for CPU–NPU Inference on MCUs</span>
       <span class="a">Jaeyeol Park, Yunju Gu, Jimin Kim, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Design, Automation and Test in Europe Conference (DATE)</strong> <span class="publication-status">· to appear</span></span>
       </li>
-    <li id="pub-002" data-pub-id="pub-002" data-doi="10.1016/j.cose.2026.105174"><span class="t">Hardware-assisted Isolation of Rust from Unsafe Languages on ARM</span>
+    <li id="pub-002" data-pub-id="pub-002" data-doi="10.1016/j.cose.2026.105174"><strong class="abbr">C&amp;S '27</strong>
+      <span class="t">Hardware-assisted Isolation of Rust from Unsafe Languages on ARM</span>
       <span class="a">Junseung You**, Martin Kayondo**, <b>Donghyun Kwon*</b>, and Yunheung Paek*</span>
       <span class="v"><strong class="venue">Computers &amp; Security</strong></span>
       <span class="badges"><a class="b" href="https://www.sciencedirect.com/science/article/abs/pii/S0167404826003500">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2026</b><i></i></div>
+  <div class="year"><b>2026</b></div>
   <ol class="pubs">
-    <li id="pub-003" data-pub-id="pub-003" data-doi="10.1145/3828523.3857103"><span class="t">SubSan: Efficient Memory Error Detection via Subtraction Checks</span>
+    <li id="pub-003" data-pub-id="pub-003" data-doi="10.1145/3828523.3857103"><strong class="abbr">ATC '26</strong>
+      <span class="t">SubSan: Efficient Memory Error Detection via Subtraction Checks</span>
       <span class="a">Jeonghwan Kang, Kyounghwan Kim, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">ACM SIGOPS Annual Technical Conference (ATC)</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1145/3828523.3857103">Paper</a></span></li>
-    <li id="pub-004" data-pub-id="pub-004"><span class="t">WallaVy: Defending C++ Virtual-Call Hijacking in WebAssembly with Multi-Memory</span>
+    <li id="pub-004" data-pub-id="pub-004"><strong class="abbr">ACSAC '26</strong>
+      <span class="t">WallaVy: Defending C++ Virtual-Call Hijacking in WebAssembly with Multi-Memory</span>
       <span class="a">Chaewon Shin, Suhyeon Song, Jiyeon Hong, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Annual Computer Security Applications Conference (ACSAC)</strong></span>
       </li>
-    <li id="pub-005" data-pub-id="pub-005" data-doi="10.1007/978-3-032-38692-2_34"><span class="t">Mind the Gap: In-Process Isolation for Safe Rust in WebAssembly</span>
+    <li id="pub-005" data-pub-id="pub-005" data-doi="10.1007/978-3-032-38692-2_34"><strong class="abbr">ESORICS '26</strong>
+      <span class="t">Mind the Gap: In-Process Isolation for Safe Rust in WebAssembly</span>
       <span class="a">Suhyeon Song, Chaewon Shin, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">European Symposium on Research in Computer Security (ESORICS)</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1007/978-3-032-38692-2_34">Paper</a></span></li>
-    <li id="pub-006" data-pub-id="pub-006"><span class="t">XCFI: Comprehensive Control-Flow Integrity for Arm TrustZone-M</span>
+    <li id="pub-006" data-pub-id="pub-006"><strong class="abbr">Security '26</strong>
+      <span class="t">XCFI: Comprehensive Control-Flow Integrity for Arm TrustZone-M</span>
       <span class="a">Yunju Gu, Jaeyeol Park, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">USENIX Security Symposium (USENIX Security)</strong></span>
       <span class="badges"><a class="b" href="https://www.usenix.org/conference/usenixsecurity26/presentation/gu-yunju">Paper</a> <a class="b code" href="https://github.com/cslab-pnu/XCFI">Code</a></span></li>
-    <li id="pub-007" data-pub-id="pub-007" data-doi="10.1145/3817117"><span class="t">TzPy: Python Runtime for Edge Code Deployment on TrustZone</span>
+    <li id="pub-007" data-pub-id="pub-007" data-doi="10.1145/3817117"><strong class="abbr">TECS '26</strong>
+      <span class="t">TzPy: Python Runtime for Edge Code Deployment on TrustZone</span>
       <span class="a">Suhyeon Song, Jaeyeol Park, Chaewon Shin, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">ACM Transactions on Embedded Computing Systems (TECS)</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1145/3817117">Paper</a></span></li>
-    <li id="pub-008" data-pub-id="pub-008" data-doi="10.1109/ACCESS.2026.3655366"><span class="t">SERA: Secure Micro XRCE-DDS Establishment with Remote Attestation for micro-ROS</span>
+    <li id="pub-008" data-pub-id="pub-008" data-doi="10.1109/ACCESS.2026.3655366"><strong class="abbr">Access '26</strong>
+      <span class="t">SERA: Secure Micro XRCE-DDS Establishment with Remote Attestation for micro-ROS</span>
       <span class="a">Jeonghwan Kang, Seungmin Kang, Euijun Kim, Jaeseon Park, Kyounghwan Kim, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">IEEE Access</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1109/ACCESS.2026.3655366">Paper</a></span></li>
-    <li id="pub-009" data-pub-id="pub-009" data-doi="10.1109/ACCESS.2025.3650447"><span class="t">WARD: Efficient Memory Protection for WebAssembly on Tiny Embedded Systems</span>
+    <li id="pub-009" data-pub-id="pub-009" data-doi="10.1109/ACCESS.2025.3650447"><strong class="abbr">Access '26</strong>
+      <span class="t">WARD: Efficient Memory Protection for WebAssembly on Tiny Embedded Systems</span>
       <span class="a">Chaewon Shin, Gowon Han, Suhyeon Song, Jinsun Park, Yoon-Ho Choi, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">IEEE Access</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1109/ACCESS.2025.3650447">Paper</a></span></li>
-    <li id="pub-010" data-pub-id="pub-010" data-doi="10.1016/j.cose.2025.104812"><span class="t">Beyond Address Spaces: In-process Memory Isolation for RISC-V</span>
+    <li id="pub-010" data-pub-id="pub-010" data-doi="10.1016/j.cose.2025.104812"><strong class="abbr">C&amp;S '26</strong>
+      <span class="t">Beyond Address Spaces: In-process Memory Isolation for RISC-V</span>
       <span class="a">Seonghwan Park, Hayoung Kang, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Computers &amp; Security</strong></span>
       <span class="badges"><a class="b" href="https://www.sciencedirect.com/science/article/abs/pii/S0167404825005012">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2025</b><i></i></div>
+  <div class="year"><b>2025</b></div>
   <ol class="pubs">
-    <li id="pub-011" data-pub-id="pub-011" data-doi="10.1109/ACSAC67867.2025.00029"><span class="t">SMORE: Practical Redzone-Based Stack Memory Error Detection Mechanism for Embedded Systems</span>
+    <li id="pub-011" data-pub-id="pub-011" data-doi="10.1109/ACSAC67867.2025.00029"><strong class="abbr">ACSAC '25</strong>
+      <span class="t">SMORE: Practical Redzone-Based Stack Memory Error Detection Mechanism for Embedded Systems</span>
       <span class="a">Jaeyeol Park, Yunju Gu, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Annual Computer Security Applications Conference (ACSAC)</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1109/ACSAC67867.2025.00029">Paper</a> <a class="b code" href="https://github.com/cslab-pnu/SMORE">Code</a></span></li>
-    <li id="pub-012" data-pub-id="pub-012" data-doi="10.1109/ACSAC67867.2025.00030"><span class="t">ELK: Effective Lock-and-Key Technique for Temporal Memory Safety on Embedded Devices in ARMv8-M</span>
+    <li id="pub-012" data-pub-id="pub-012" data-doi="10.1109/ACSAC67867.2025.00030"><strong class="abbr">ACSAC '25</strong>
+      <span class="t">ELK: Effective Lock-and-Key Technique for Temporal Memory Safety on Embedded Devices in ARMv8-M</span>
       <span class="a">Jeonghwan Kang, Kyounghwan Kim, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Annual Computer Security Applications Conference (ACSAC)</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1109/ACSAC67867.2025.00030">Paper</a> <a class="b code" href="https://github.com/cslab-pnu/ELK">Code</a></span></li>
-    <li id="pub-013" data-pub-id="pub-013" data-doi="10.1109/ACCESS.2025.3556864"><span class="t">Watch Your Callback: Offline Anomaly Detection using Machine Learning in ROS 2</span>
+    <li id="pub-013" data-pub-id="pub-013" data-doi="10.1109/ACCESS.2025.3556864"><strong class="abbr">Access '25</strong>
+      <span class="t">Watch Your Callback: Offline Anomaly Detection using Machine Learning in ROS 2</span>
       <span class="a">Jeonghwan Kang, Kyounghwan Kim, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">IEEE Access</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1109/ACCESS.2025.3556864">Paper</a></span></li>
-    <li id="pub-014" data-pub-id="pub-014" data-doi="10.1109/access.2025.3537756"><span class="t">WasDom: An Efficient Write Protection for Wasm JITed Code With ARM Domain</span>
+    <li id="pub-014" data-pub-id="pub-014" data-doi="10.1109/access.2025.3537756"><strong class="abbr">Access '25</strong>
+      <span class="t">WasDom: An Efficient Write Protection for Wasm JITed Code With ARM Domain</span>
       <span class="a">Suhyeon Song, Chaewon Shin, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">IEEE Access</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/abstract/document/10869388">Paper</a></span></li>
-    <li id="pub-015" data-pub-id="pub-015" data-doi="10.1109/TASE.2024.3525050"><span class="t">ROSec: Intra-Process Isolation for ROS Composition With Memory Protection Keys</span>
+    <li id="pub-015" data-pub-id="pub-015" data-doi="10.1109/TASE.2024.3525050"><strong class="abbr">T-ASE '25</strong>
+      <span class="t">ROSec: Intra-Process Isolation for ROS Composition With Memory Protection Keys</span>
       <span class="a">Jiwon Seo, Martin Kayondo, Jeonghwan Kang, Kyeongryong Lee, <b>Donghyun Kwon*</b>, and Yunheung Paek*</span>
       <span class="v"><strong class="venue">IEEE Transactions on Automation Science and Engineering (T-ASE)</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1109/TASE.2024.3525050">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2024</b><i></i></div>
+  <div class="year"><b>2024</b></div>
   <ol class="pubs">
-    <li id="pub-017" data-pub-id="pub-017" data-doi="10.1145/3649329.3655949"><span class="t">Look Before You Access: Efficient Heap Memory Safety for Embedded Systems on ARMv8-M</span>
+    <li id="pub-017" data-pub-id="pub-017" data-doi="10.1145/3649329.3655949"><strong class="abbr">DAC '24</strong>
+      <span class="t">Look Before You Access: Efficient Heap Memory Safety for Embedded Systems on ARMv8-M</span>
       <span class="a">Jeonghwan Kang, Jaeyeol Park, Jiwon Seo, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Design Automation Conference (DAC)</strong></span>
       <span class="badges"><a class="b" href="https://doi.org/10.1145/3649329.3655949">Paper</a></span></li>
-    <li id="pub-018" data-pub-id="pub-018" data-doi="10.1109/access.2024.3387300"><span class="t">MECAT: Memory-Safe Smart Contracts in ARM TrustZone</span>
+    <li id="pub-018" data-pub-id="pub-018" data-doi="10.1109/access.2024.3387300"><strong class="abbr">Access '24</strong>
+      <span class="t">MECAT: Memory-Safe Smart Contracts in ARM TrustZone</span>
       <span class="a">Seonghwan Park, Hayoung Kang, Sanghun Han, Jonghee M. Youn*, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">IEEE Access</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/document/10496091">Paper</a></span></li>
-    <li id="pub-016" data-pub-id="pub-016" data-doi="10.1587/nolta.15.673"><span class="t">Non-volatile flip-flop with soft error tolerant capability using DICE and C-element</span>
+    <li id="pub-016" data-pub-id="pub-016" data-doi="10.1587/nolta.15.673"><strong class="abbr">NOLTA '24</strong>
+      <span class="t">Non-volatile flip-flop with soft error tolerant capability using DICE and C-element</span>
       <span class="a">Shogo Takahashi, <b>Donghyun Kwon</b>, and Kazuteru Namba*</span>
       <span class="v"><strong class="venue">Nonlinear Theory and Its Applications, IEICE (NOLTA)</strong></span>
       <span class="badges"><a class="b" href="https://www.jstage.jst.go.jp/article/nolta/15/4/15_673/_article">Paper</a></span></li>
-    <li id="pub-019" data-pub-id="pub-019" data-doi="10.1109/access.2023.3343777"><span class="t">Enhancing a Lock-and-Key Scheme With MTE to Mitigate Use-After-Frees</span>
+    <li id="pub-019" data-pub-id="pub-019" data-doi="10.1109/access.2023.3343777"><strong class="abbr">Access '24</strong>
+      <span class="t">Enhancing a Lock-and-Key Scheme With MTE to Mitigate Use-After-Frees</span>
       <span class="a">Inyoung Bang, Martin Kayondo, Junseung You, <b>Donghyun Kwon</b>, Yeongpil Cho*, and Yunheung Paek*</span>
       <span class="v"><strong class="venue">IEEE Access</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/document/10363125">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2023</b><i></i></div>
+  <div class="year"><b>2023</b></div>
   <ol class="pubs">
-    <li id="pub-022" data-pub-id="pub-022" data-doi="10.1145/3579856.3590341"><span class="t">Sfitag: Efficient Software Fault Isolation with Memory Tagging for ARM Kernel Extensions</span>
+    <li id="pub-022" data-pub-id="pub-022" data-doi="10.1145/3579856.3590341"><strong class="abbr">ASIACCS '23</strong>
+      <span class="t">Sfitag: Efficient Software Fault Isolation with Memory Tagging for ARM Kernel Extensions</span>
       <span class="a">Jiwon Seo, Junseung You, Yungi Cho, Yeongpil Cho, <b>Donghyun Kwon*</b>, and Yunheung Paek*</span>
       <span class="v"><strong class="venue">ACM ASIA Conference on Computer and Communications Security (ASIACCS)</strong></span>
       <span class="badges"><a class="b" href="https://dl.acm.org/doi/10.1145/3579856.3590341">Paper</a></span></li>
-    <li id="pub-021" data-pub-id="pub-021"><span class="t">ZOMETAG: Zone-Based Memory Tagging for Fast, Deterministic Detection of Spatial Memory Violations on ARM</span>
+    <li id="pub-021" data-pub-id="pub-021"><strong class="abbr">TIFS '23</strong>
+      <span class="t">ZOMETAG: Zone-Based Memory Tagging for Fast, Deterministic Detection of Spatial Memory Violations on ARM</span>
       <span class="a">Jiwon Seo, Junseung You, <b>Donghyun Kwon</b>, Yeongpil Cho*, and Yunheung Paek*</span>
       <span class="v"><strong class="venue">IEEE Transactions on Information Forensics and Security (TIFS)</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/document/10196334">Paper</a></span></li>
-    <li id="pub-020" data-pub-id="pub-020" data-doi="10.1109/access.2023.3327817"><span class="t">metaSafer: A Technique to Detect Heap Metadata Corruption in WebAssembly</span>
+    <li id="pub-020" data-pub-id="pub-020" data-doi="10.1109/access.2023.3327817"><strong class="abbr">Access '23</strong>
+      <span class="t">metaSafer: A Technique to Detect Heap Metadata Corruption in WebAssembly</span>
       <span class="a">Suhyeon Song, Seonghwan Park, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">IEEE Access</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/document/10296897">Paper</a></span></li>
-    <li id="pub-023" data-pub-id="pub-023" data-doi="10.3390/s23073568"><span class="t">DEMIX: Domain-Enforced Memory Isolation for Embedded System</span>
+    <li id="pub-023" data-pub-id="pub-023" data-doi="10.3390/s23073568"><strong class="abbr">Sensors '23</strong>
+      <span class="t">DEMIX: Domain-Enforced Memory Isolation for Embedded System</span>
       <span class="a">Haeyoung Kim, Harashta Tatimma Larasati, Jonguk Park, Howon Kim, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Sensors</strong></span>
       <span class="badges"><a class="b" href="https://www.mdpi.com/1424-8220/23/7/3568">Paper</a></span></li>
-    <li id="pub-026" data-pub-id="pub-026" data-doi="10.1007/s11227-022-04694-y"><span class="t">Exploring effective uses of the tagged memory for reducing bounds checking overheads</span>
+    <li id="pub-026" data-pub-id="pub-026" data-doi="10.1007/s11227-022-04694-y"><strong class="abbr">Supercomput. '23</strong>
+      <span class="t">Exploring effective uses of the tagged memory for reducing bounds checking overheads</span>
       <span class="a">Jiwon Seo, Inyoung Bang, Yungi Cho, Jangseop Shin, Dongil Hwang, <b>Donghyun Kwon</b>, Yeongpil Cho*, and Yunheung Paek*</span>
       <span class="v"><strong class="venue">The Journal of Supercomputing</strong></span>
       <span class="badges"><a class="b" href="https://link.springer.com/article/10.1007/s11227-022-04694-y">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2022</b><i></i></div>
+  <div class="year"><b>2022</b></div>
   <ol class="pubs">
-    <li id="pub-024" data-pub-id="pub-024" data-doi="10.1109/access.2022.3230791"><span class="t">Efficient CFI Enforcement for Embedded Systems using ARM TrustZone-M</span>
+    <li id="pub-024" data-pub-id="pub-024" data-doi="10.1109/access.2022.3230791"><strong class="abbr">Access '22</strong>
+      <span class="t">Efficient CFI Enforcement for Embedded Systems using ARM TrustZone-M</span>
       <span class="a">Gisu Yeo, Yeryeong Kim, Suhyeon Song, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">IEEE Access</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/abstract/document/9992195">Paper</a></span></li>
-    <li id="pub-027" data-pub-id="pub-027"><span class="t">Bratter: An Instruction Set Extension for Forward Control-Flow Integrity in RISC-V</span>
+    <li id="pub-027" data-pub-id="pub-027"><strong class="abbr">Sensors '22</strong>
+      <span class="t">Bratter: An Instruction Set Extension for Forward Control-Flow Integrity in RISC-V</span>
       <span class="a">Seonghwan Park, Dongwook Kang, Jeonghwan Kang, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Sensors</strong></span>
       <span class="badges"><a class="b" href="https://www.mdpi.com/1424-8220/22/4/1392">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2021</b><i></i></div>
+  <div class="year"><b>2021</b></div>
   <ol class="pubs">
-    <li id="pub-028" data-pub-id="pub-028"><span class="t">CoMeT: Configurable Tagged Memory Extension</span>
+    <li id="pub-028" data-pub-id="pub-028"><strong class="abbr">Sensors '21</strong>
+      <span class="t">CoMeT: Configurable Tagged Memory Extension</span>
       <span class="a">Jinjae Lee, Derry Pratama, Minjae Kim, Howon Kim*, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">Sensors</strong></span>
       <span class="badges"><a class="b" href="https://www.mdpi.com/1424-8220/21/22/7771">Paper</a></span></li>
-    <li id="pub-030" data-pub-id="pub-030"><span class="t">A Hardware Platform for Ensuring OS Kernel Integrity on RISC-V</span>
+    <li id="pub-030" data-pub-id="pub-030"><strong class="abbr">Electronics '21</strong>
+      <span class="t">A Hardware Platform for Ensuring OS Kernel Integrity on RISC-V</span>
       <span class="a"><b>Donghyun Kwon</b>, Dongil Hwang*, and Yunheung Paek*</span>
       <span class="v"><strong class="venue">Electronics</strong></span>
       <span class="badges"><a class="b" href="https://www.mdpi.com/2079-9292/10/17/2068">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2020</b><i></i></div>
+  <div class="year"><b>2020</b></div>
   <ol class="pubs">
-    <li id="pub-031" data-pub-id="pub-031" data-doi="10.1145/3400302.3415727"><span class="t">RIMI: Instruction-level Memory Isolation for Embedded Systems on RISC-V</span>
+    <li id="pub-031" data-pub-id="pub-031" data-doi="10.1145/3400302.3415727"><strong class="abbr">ICCAD '20</strong>
+      <span class="t">RIMI: Instruction-level Memory Isolation for Embedded Systems on RISC-V</span>
       <span class="a">Haeyoung Kim, Jinjae Lee, Derry Pratama, Asep Muhamad Awaludin, Howon Kim, and <b>Donghyun Kwon*</b></span>
       <span class="v"><strong class="venue">IEEE/ACM International Conference on Computer-Aided Design (ICCAD)</strong></span>
       <span class="badges"><a class="b" href="https://dl.acm.org/doi/abs/10.1145/3400302.3415727">Paper</a></span></li>
-    <li id="pub-032" data-pub-id="pub-032"><span class="t">PrOS: Light-weight Privatized Secure OSes in ARM TrustZone</span>
+    <li id="pub-032" data-pub-id="pub-032"><strong class="abbr">TMC '20</strong>
+      <span class="t">PrOS: Light-weight Privatized Secure OSes in ARM TrustZone</span>
       <span class="a"><b>Donghyun Kwon</b>, Jiwon Seo, Yeongpil Cho, Byoungyoung Lee, and Yunheung Paek</span>
       <span class="v"><strong class="venue">IEEE Transactions on Mobile Computing (TMC)</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/abstract/document/8691596">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2019</b><i></i></div>
+  <div class="year"><b>2019</b></div>
   <ol class="pubs">
-    <li id="pub-033" data-pub-id="pub-033"><span class="t">uXOM: Efficient eXecute-Only Memory on ARM Cortex-M</span>
+    <li id="pub-033" data-pub-id="pub-033"><strong class="abbr">Security '19</strong>
+      <span class="t">uXOM: Efficient eXecute-Only Memory on ARM Cortex-M</span>
       <span class="a"><b>Donghyun Kwon</b>, Jangseop Shin, Giyeol Kim, Byoungyoung Lee, Yeongpil Cho, and Yunheung Paek</span>
       <span class="v"><strong class="venue">USENIX Security Symposium (USENIX Security)</strong></span>
       <span class="badges"><a class="b" href="https://www.usenix.org/conference/usenixsecurity19/presentation/kwon">Paper</a></span></li>
-    <li id="pub-035" data-pub-id="pub-035" data-doi="10.14722/ndss.2019.23541"><span class="t">CRCount: Pointer Invalidation with Reference Counting to Mitigate Use-After-Free in Legacy C/C++</span>
+    <li id="pub-035" data-pub-id="pub-035" data-doi="10.14722/ndss.2019.23541"><strong class="abbr">NDSS '19</strong>
+      <span class="t">CRCount: Pointer Invalidation with Reference Counting to Mitigate Use-After-Free in Legacy C/C++</span>
       <span class="a">Jangseop Shin, <b>Donghyun Kwon</b>, Jiwon Seo, Yeongpil Cho, and Yunheung Paek</span>
       <span class="v"><strong class="venue">Network and Distributed System Security Symposium (NDSS)</strong></span>
       <span class="badges"><a class="b" href="https://www.ndss-symposium.org/ndss-paper/crcount-pointer-invalidation-with-reference-counting-to-mitigate-use-after-free-in-legacy-c-c/">Paper</a></span></li>
-    <li id="pub-034" data-pub-id="pub-034"><span class="t">RiskiM: Toward Complete Kernel Protection with Hardware Support</span>
+    <li id="pub-034" data-pub-id="pub-034"><strong class="abbr">DATE '19</strong>
+      <span class="t">RiskiM: Toward Complete Kernel Protection with Hardware Support</span>
       <span class="a">Dongil Hwang, Myunghoon Yang, Seongil Jeon, Younghan Lee, <b>Donghyun Kwon*</b>, and Yunheung Paek</span>
       <span class="v"><strong class="venue">Design, Automation and Test in Europe Conference (DATE)</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/abstract/document/8715277">Paper</a></span></li>
-    <li id="pub-036" data-pub-id="pub-036" data-doi="10.1145/3309698"><span class="t">Safe and Efficient Implementation of a Security System on ARM using Intra-Level Privilege Separation</span>
+    <li id="pub-036" data-pub-id="pub-036" data-doi="10.1145/3309698"><strong class="abbr">TOPS '19</strong>
+      <span class="t">Safe and Efficient Implementation of a Security System on ARM using Intra-Level Privilege Separation</span>
       <span class="a"><b>Donghyun Kwon</b>, Hayoon Yi, Yeongpil Cho, and Yunheung Paek</span>
       <span class="v"><strong class="venue">ACM Transactions on Privacy and Security (TOPS)</strong></span>
       <span class="badges"><a class="b" href="https://dl.acm.org/doi/abs/10.1145/3309698">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2018</b><i></i></div>
+  <div class="year"><b>2018</b></div>
   <ol class="pubs">
-    <li id="pub-038" data-pub-id="pub-038" data-doi="10.1145/3195970.3196061"><span class="t">Hypernel: A Hardware-Assisted Framework for Kernel Protection without Nested Paging</span>
+    <li id="pub-038" data-pub-id="pub-038" data-doi="10.1145/3195970.3196061"><strong class="abbr">DAC '18</strong>
+      <span class="t">Hypernel: A Hardware-Assisted Framework for Kernel Protection without Nested Paging</span>
       <span class="a"><b>Donghyun Kwon**</b>, Kuenwhee Oh**, Junmo Park, Seungyong Yang, Yeongpil Cho, Brent Byunghoon Kang, and Yunheung Paek</span>
       <span class="v"><strong class="venue">Design Automation Conference (DAC)</strong></span>
       <span class="badges"><a class="b" href="https://dl.acm.org/doi/abs/10.1145/3195970.3196061">Paper</a></span></li>
-    <li id="pub-037" data-pub-id="pub-037" data-doi="10.1007/978-3-319-95174-4_10"><span class="t">VM-CFI: Control-Flow Integrity for Virtual Machine Kernel Using Intel PT</span>
+    <li id="pub-037" data-pub-id="pub-037" data-doi="10.1007/978-3-319-95174-4_10"><strong class="abbr">DTS '18</strong>
+      <span class="t">VM-CFI: Control-Flow Integrity for Virtual Machine Kernel Using Intel PT</span>
       <span class="a"><b>Donghyun Kwon</b>, Jiwon Seo, Sehyun Baek, Giyeol Kim, Sunwoo Ahn, and Yunheung Paek</span>
       <span class="v"><strong class="venue">Workshop Defense Technology and Security (DTS)</strong></span>
       <span class="badges"><a class="b" href="https://link.springer.com/chapter/10.1007/978-3-319-95174-4_10">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2017</b><i></i></div>
+  <div class="year"><b>2017</b></div>
   <ol class="pubs">
-    <li id="pub-039" data-pub-id="pub-039" data-doi="10.1145/3061639.3062267"><span class="t">Instruction-Level Data Isolation for the Kernel on ARM</span>
+    <li id="pub-039" data-pub-id="pub-039" data-doi="10.1145/3061639.3062267"><strong class="abbr">DAC '17</strong>
+      <span class="t">Instruction-Level Data Isolation for the Kernel on ARM</span>
       <span class="a">Yeongpil Cho, <b>Donghyun Kwon</b>, and Yunheung Paek</span>
       <span class="v"><strong class="venue">Design Automation Conference (DAC)</strong></span>
       <span class="badges"><a class="b" href="https://dl.acm.org/doi/abs/10.1145/3061639.3062267">Paper</a></span></li>
-    <li id="pub-040" data-pub-id="pub-040" data-doi="10.14722/ndss.2017.23024"><span class="t">Dynamic Virtual Address Range Adjustment for Intra-Level Privilege Separation on ARM</span>
+    <li id="pub-040" data-pub-id="pub-040" data-doi="10.14722/ndss.2017.23024"><strong class="abbr">NDSS '17</strong>
+      <span class="t">Dynamic Virtual Address Range Adjustment for Intra-Level Privilege Separation on ARM</span>
       <span class="a">Yeongpil Cho, <b>Donghyun Kwon</b>, Hayoon Yi, and Yunheung Paek</span>
       <span class="v"><strong class="venue">Network and Distributed System Security Symposium (NDSS)</strong></span>
       <span class="badges"><a class="b" href="https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/dynamic-virtual-address-range-adjustment-intra-level-privilege-separation-arm/">Paper</a></span></li>
-    <li id="pub-041" data-pub-id="pub-041" data-doi="10.1007/s11042-016-3711-9"><span class="t">Optimization Techniques to Enable Execution Offloading for 3D Video Games</span>
+    <li id="pub-041" data-pub-id="pub-041" data-doi="10.1007/s11042-016-3711-9"><strong class="abbr">MTAP '17</strong>
+      <span class="t">Optimization Techniques to Enable Execution Offloading for 3D Video Games</span>
       <span class="a"><b>Donghyun Kwon</b>, Seungjun Yang, Yunheung Paek, and Kwangman Ko</span>
       <span class="v"><strong class="venue">Multimedia Tools and Applications (MTAP)</strong></span>
       <span class="badges"><a class="b" href="https://link.springer.com/article/10.1007/s11042-016-3711-9">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2016</b><i></i></div>
+  <div class="year"><b>2016</b></div>
   <ol class="pubs">
-    <li id="pub-042" data-pub-id="pub-042"><span class="t">Hardware-Assisted On-Demand Hypervisor Activation for Efficient Security Critical Code Execution on Mobile Devices</span>
+    <li id="pub-042" data-pub-id="pub-042"><strong class="abbr">ATC '16</strong>
+      <span class="t">Hardware-Assisted On-Demand Hypervisor Activation for Efficient Security Critical Code Execution on Mobile Devices</span>
       <span class="a">Yeongpil Cho, Jun-Bum Shin, <b>Donghyun Kwon</b>, MyungJoo Ham, Yuna Kim, and Yunheung Paek</span>
       <span class="v"><strong class="venue">USENIX Annual Technical Conference (ATC)</strong></span>
       <span class="badges"><a class="b" href="https://www.usenix.org/conference/atc16/technical-sessions/presentation/cho">Paper</a></span></li>
-    <li id="pub-043" data-pub-id="pub-043" data-doi="10.1016/j.pmcj.2015.10.001"><span class="t">Precise Execution Offloading for Applications with Dynamic Behavior in Mobile Cloud Computing</span>
+    <li id="pub-043" data-pub-id="pub-043" data-doi="10.1016/j.pmcj.2015.10.001"><strong class="abbr">PMC '16</strong>
+      <span class="t">Precise Execution Offloading for Applications with Dynamic Behavior in Mobile Cloud Computing</span>
       <span class="a">Yongin Kwon, Hayoon Yi, <b>Donghyun Kwon</b>, Seungjun Yang, Yeongpil Cho, and Yunheung Paek</span>
       <span class="v"><strong class="venue">Pervasive and Mobile Computing (PMC)</strong></span>
       <span class="badges"><a class="b" href="https://www.sciencedirect.com/science/article/abs/pii/S1574119215001856">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2015</b><i></i></div>
+  <div class="year"><b>2015</b></div>
   <ol class="pubs">
-    <li id="pub-044" data-pub-id="pub-044" data-doi="10.1109/tmc.2014.2374153"><span class="t">Mantis: Efficient Predictions of Execution Time, Energy Usage, Memory Usage and Network Usage on Smart Mobile Devices</span>
+    <li id="pub-044" data-pub-id="pub-044" data-doi="10.1109/tmc.2014.2374153"><strong class="abbr">TMC '15</strong>
+      <span class="t">Mantis: Efficient Predictions of Execution Time, Energy Usage, Memory Usage and Network Usage on Smart Mobile Devices</span>
       <span class="a">Yongin Kwon, Sangmin Lee, Hayoon Yi, <b>Donghyun Kwon</b>, Seungjun Yang, Byung-gon Chun, Ling Huang, Petros Maniatis, Mayur Naik, and Yunheung Paek</span>
       <span class="v"><strong class="venue">IEEE Transactions on Mobile Computing (TMC)</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/abstract/document/6987328">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2014</b><i></i></div>
+  <div class="year"><b>2014</b></div>
   <ol class="pubs">
-    <li id="pub-045" data-pub-id="pub-045" data-doi="10.1109/tmc.2014.2307293"><span class="t">Techniques to Minimize State Transfer Costs for Dynamic Execution Offloading in Mobile Cloud Computing</span>
+    <li id="pub-045" data-pub-id="pub-045" data-doi="10.1109/tmc.2014.2307293"><strong class="abbr">TMC '14</strong>
+      <span class="t">Techniques to Minimize State Transfer Costs for Dynamic Execution Offloading in Mobile Cloud Computing</span>
       <span class="a">Seungjun Yang, <b>Donghyun Kwon</b>, Hayoon Yi, Yeongpil Cho, Yongin Kwon, and Yunheung Paek</span>
       <span class="v"><strong class="venue">IEEE Transactions on Mobile Computing (TMC)</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/abstract/document/6746190">Paper</a></span></li>
   </ol>
 
-  <div class="year"><b>2013</b><i></i></div>
+  <div class="year"><b>2013</b></div>
   <ol class="pubs">
-    <li id="pub-046" data-pub-id="pub-046"><span class="t">Mantis: Automatic Performance Prediction for Smartphone Applications</span>
+    <li id="pub-046" data-pub-id="pub-046"><strong class="abbr">ATC '13</strong>
+      <span class="t">Mantis: Automatic Performance Prediction for Smartphone Applications</span>
       <span class="a">Yongin Kwon, Sangmin Lee, Hayoon Yi, <b>Donghyun Kwon</b>, Seungjun Yang, Byung-Gon Chun, Ling Huang, Petros Maniatis, Mayur Naik, and Yunheung Paek</span>
       <span class="v"><strong class="venue">USENIX Annual Technical Conference (ATC)</strong></span>
       <span class="badges"><a class="b" href="https://www.usenix.org/conference/atc13/technical-sessions/presentation/kwon">Paper</a></span></li>
-    <li id="pub-047" data-pub-id="pub-047"><span class="t">Fast Dynamic Execution Offloading for Efficient Mobile Cloud Computing</span>
+    <li id="pub-047" data-pub-id="pub-047"><strong class="abbr">PerCom '13</strong>
+      <span class="t">Fast Dynamic Execution Offloading for Efficient Mobile Cloud Computing</span>
       <span class="a">Seungjun Yang, Yongin Kwon, Yeongpil Cho, Hayoon Yi, <b>Donghyun Kwon</b>, Jonghee Youn, and Yunheung Paek</span>
       <span class="v"><strong class="venue">IEEE International Conference on Pervasive Computing and Communications (PerCom)</strong></span>
       <span class="badges"><a class="b" href="https://ieeexplore.ieee.org/abstract/document/6526710">Paper</a></span></li>
@@ -524,30 +540,16 @@
   </ul>
 </section>
 
+</main>
+
 <footer>
+  <div class="row">
   <span><a href="https://cslab-pnu.github.io/">Computer Security Lab</a> · Pusan National University</span>
-  <span>Last updated 24 November 2026</span>
+  <span>Last updated 29 December 2026</span>
+  </div>
 </footer>
 
-</div>
-
 <script>
-  (function(){
-    const root = document.documentElement;
-    const choice = document.getElementById('theme-choice');
-    choice.value = root.dataset.theme || 'system';
-    choice.addEventListener('change', function(){
-      const theme = choice.value;
-      if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
-      else delete root.dataset.theme;
-      try {
-        if (root.dataset.theme) localStorage.setItem('profile-theme', theme);
-        else localStorage.removeItem('profile-theme');
-      } catch (_) {}
-    });
-    document.getElementById('theme-control').hidden = false;
-  })();
-
   // Assemble mailto addresses at runtime so the plain string is not in the markup.
   (function(){
     var AT = String.fromCharCode(64);

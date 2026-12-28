@@ -11,6 +11,14 @@ assets/donghyun-kwon.jpg   # 프로필 사진
 assets/kwon-cv.pdf         # CV (원본: CV_dhkwon 저장소에서 빌드 후 복사)
 ```
 
+## 디자인
+
+연구실 홈페이지와 같은 스타일을 쓴다. 흑백 바탕에 빨강(`--red`) 하나로 강조하고, 글꼴은
+Noto Sans KR이며, 밝은 화면만 있다. 색과 크기는 `index.html`의 `:root` 변수로 정한다.
+
+Research의 네 분야는 연구실 홈페이지 `research.html`의 분야와 이름과 순서가 같고, 제목은 해당
+분야로 연결한다. 연구실 쪽 분야명이나 `id`가 바뀌면 이 페이지도 함께 고친다.
+
 ## 구성 순서
 
 Research → Openings → Publications → Teaching.
@@ -32,6 +40,8 @@ Publications는 최근 3개 출판 연도와 채택 논문이 있는 향후 연�
 
 ### 항목 표기 규칙
 
+- 각 `li`는 `<strong class="abbr">ATC '26</strong>`처럼 학회·저널 약칭과 두 자리 연도로 시작한다.
+  연구실 홈페이지 Publications의 같은 `data-pub-id` 항목과 똑같이 적는다.
 - 제목 → 저자 → 학회·저널명, 연도 → 확인된 권·호·쪽 또는 논문번호 순으로 표시한다.
 - 학회는 `전체 학회명 (약칭), 연도` 형식을 쓴다. 약칭이 없는 기존 명칭은 그대로 둔다.
 - 저널은 `저널명 (약칭이 있으면 병기), 연도`를 기본으로 쓴다. 보조 줄은 확인된 값만
